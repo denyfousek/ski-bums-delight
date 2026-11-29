@@ -7,11 +7,11 @@
 // touched. The SLF station snapshot data/imis.json is the app's own file and follows the same
 // rule (network first); the app reads its age from the time stamp inside, so a cached copy
 // offline shows the age warning.
-const CACHE = 'sbd-shell-v8';
+const CACHE = 'sbd-shell-v9';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-192.png',
   'js/main.js', 'js/ui.js', 'js/config.js', 'js/areas.js', 'js/bulletin.js', 'js/forest.js',
-  'js/gpx.js', 'js/newsnow.js', 'js/proj.js', 'js/quality.js', 'js/sentinel.js', 'js/shade.js', 'js/slope.js', 'js/snowline.js',
+  'js/gpx.js', 'js/newsnow.js', 'js/proj.js', 'js/quality.js', 'js/sentinel.js', 'js/slope.js', 'js/snowline.js',
   'js/snowlook.js', 'js/stations.js', 'js/sun.js', 'js/terrainsmooth.js', 'js/terrainsmooth.worker.js', 'js/weather.js',
 ];
 

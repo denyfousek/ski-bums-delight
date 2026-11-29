@@ -39,7 +39,6 @@ snapshot from the time stamp inside the file and warns from 3 hours on.
 | Layers | slope ≥ 30°, ski and snowshoe routes, lifts, wildlife rest zones and protection areas | swisstopo, BAFU |
 | Terrain shading | real sun for a date and time (or manual azimuth/elevation) | — |
 | Closed forest | slope cells in swissTLM3D "forest" (vector tiles, z14) shown separately as protected; open forest and scrub do not count. Assumption, no source: dense forest rarely releases avalanches | swisstopo |
-| Sun & shade map | exact terrain shadows on swissALTI3D (8 m), 8 × 8 km plus 4 km margin, follows the time slider | swisstopo |
 | Avalanche bulletin | danger level, problems, aspects and elevations for the area or any clicked point; optional danger map; the last 7 days on request (the SLF API takes `?activeAt=`) | SLF (CC BY 4.0) |
 | Critical slopes | slope + aspect from swissALTI3D (4 m) for an 8 × 8 km square; marks ≥ 30° slopes whose aspect and elevation the bulletin names | swisstopo, SLF |
 | New snow | one row per day, 7 days back, today, 4 days ahead, for the clicked point or the area centre: model precipitation × 0.7 = new snow where it is cold enough; below it the daily 0° line (max/min) and the strongest 10 m gust of the model cell; sums of the last and next 3 days. A missing day is a dash, never 0 | Open-Meteo, model MeteoSwiss ICON (non-commercial use only) |
@@ -64,7 +63,7 @@ A sample route is in `web/samples/`.
 - The snow line estimate leans on the stations. The model's snow depth is smooth (about the same
   from valley to summit on a snowy day) and too deep in valleys; where no station is bare and none
   is low, the result is only "at or below the lowest point".
-- Map layers (routes, lifts, wildlife zones, slope and shade maps) lie under the snow cover and
+- Map layers (routes, lifts, wildlife zones, slope map) lie under the snow cover and
   show through only faintly. Lower the snow opacity or switch the snow view off to read them.
 - The route check looks at the ground under the track only, not at slopes above or below it.
 - Critical slopes use the bulletin region at the centre of the analysed square for the whole square.
@@ -89,7 +88,7 @@ python scripts/check_sources.py
 
 - Python: the station snapshot (condensing, missing values, same bytes for the same answers),
   serve.py (snapshot route equals the script output, cache, SLF failure, malformed requests, smoke test).
-- Node (22+, no packages): the modules that need no browser — projections, sun, shade sweep,
+- Node (22+, no packages): the modules that need no browser — projections, sun,
   slope and aspect, bulletin rules, GPX analysis and route check, snow line, areas, stations,
   new-snow table (against a saved Open-Meteo answer).
 - `check_sources.py` asks every external data source once and checks the shape of the answer.
