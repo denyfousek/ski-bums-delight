@@ -127,6 +127,9 @@ table.newsnow th .sub { font-size: 10px; font-weight: 400; color: var(--muted); 
 .warn-box { border-left: 3px solid var(--warn); padding: 6px 8px; background: rgba(200,16,46,.07); color: var(--ink); }
 footer a { color: var(--accent); }
 .cesium-viewer-bottom { left: 8px; }
+/* The credit box must never block the map; only its own links take clicks. */
+.cesium-viewer-bottom { pointer-events: none; }
+.cesium-viewer-bottom a, .cesium-viewer-bottom button, .cesium-widget-credits { pointer-events: auto; }
 /* Area picker, history, route check */
 .row.area { margin: 8px 0 2px; }
 .row.area select { flex: 1; }
@@ -176,7 +179,9 @@ footer a { color: var(--accent); }
   .seg.mini button { font-size: 11px; padding: 4px 7px; }
   .tabs button { padding: 10px 4px; font-size: 14px; }
   input[type=range] { height: 28px; }
-  .cesium-viewer-bottom { bottom: auto; top: 4px; left: 4px; }
+  /* Cesium sets bottom and left inline on every resize, so they need !important; without
+     it the box spanned the whole map from top to bottom and swallowed every touch. */
+  .cesium-viewer-bottom { bottom: auto !important; top: 4px; left: 4px !important; right: auto; }
 }
 
 /* ---------- Street theme: neon graffiti on a white brick wall ---------- */
