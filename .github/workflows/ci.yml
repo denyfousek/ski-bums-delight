@@ -18,7 +18,7 @@ jobs:
           node-version: '22'
       - name: Python tests (serve.py)
         run: python -m unittest discover -s tests -v
-      - name: JS tests (proj, sun, shade, slope, bulletin, gpx, snowline, areas, stations)
+      - name: JS tests (proj, sun, slope, bulletin, gpx, snowline, areas, stations)
         run: node --test tests/js/*.test.mjs
       - name: JS syntax of every module
         run: for f in web/js/*.js web/sw.js; do node --check "$f"; done

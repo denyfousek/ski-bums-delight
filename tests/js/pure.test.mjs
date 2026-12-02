@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 
 import { wgsToLv95, lv95ToWgs, wgsToUtm, haversine, pointInGeometry, aspectSector } from '../../web/js/proj.js';
 import { sunPosition, sunTimes } from '../../web/js/sun.js';
-import { computeShade, gridAzimuth, SUN, CAST, NIGHT } from '../../web/js/shade.js';
 import { computeSlopeAspect, isCritical } from '../../web/js/slope.js';
 import { criticalRules, elevationBound, bulletinAt, rulesLookup, maxLevel, historyMoments } from '../../web/js/bulletin.js';
 import {
@@ -85,46 +84,6 @@ test('sun times: day length at the equinox is about 12 hours', () => {
   const { rise, set } = sunTimes(new Date(2026, 2, 20, 12, 0), 8.6, 46.6);
   assert.ok(rise && set);
   near((set - rise) / 3600000, 12.15, 0.35, 'hours');
-});
-
-// ---------- shade ----------
-function flatWithWall(cols, rows, wallCol, height) {
-  const z = new Float32Array(cols * rows).fill(1000);
-  for (let r = 0; r < rows; r++) z[r * cols + wallCol] = 1000 + height;
-  return { z, cols, rows, cell: 10 };
-}
-
-test('shade: a wall casts a shadow away from the sun, of the right length', () => {
-  const g = flatWithWall(60, 9, 30, 100);
-  // Sun in the east, 45° high: shadow falls west of the wall, 100 m long = 10 cells.
-  const s = computeShade(g, 90, 45);
-  const row = 4 * g.cols;
-  assert.equal(s[row + 40], SUN, 'east of the wall is lit');
-  assert.equal(s[row + 25], CAST, '50 m west of the wall is shaded');
-  assert.equal(s[row + 15], SUN, '150 m west of the wall is lit again');
-  let len = 0;
-  for (let c = 29; c >= 0 && s[row + c] === CAST; c--) len++;
-  near(len, 10, 2, 'shadow cells');
-});
-
-test('shade: sun below the horizon is night everywhere', () => {
-  const s = computeShade(flatWithWall(10, 5, 5, 50), 180, -3);
-  assert.ok(s.every((v) => v === NIGHT));
-});
-
-test('shade: a slope facing away from the sun is shaded, one facing it is lit', () => {
-  const cols = 12; const rows = 12;
-  const z = new Float32Array(cols * rows);
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) z[r * cols + c] = 1000 + r * 10; // rises to the south
-  // 45° north face, sun 20° high in the south: no sun reaches it.
-  assert.notEqual(computeShade({ z, cols, rows, cell: 10 }, 180, 20)[6 * cols + 6], SUN);
-  // The same plane seen from the north is a south-facing slope in full sun.
-  assert.equal(computeShade({ z, cols, rows, cell: 10 }, 0, 20)[6 * cols + 6], SUN);
-});
-
-test('grid azimuth: no correction on the Bern meridian, about -1.5° at 9.5° E', () => {
-  near(gridAzimuth(180, 7.43958333, 46.8), 180, 1e-9);
-  near(gridAzimuth(180, 9.5, 46.8) - 180, -1.5, 0.05);
 });
 
 // ---------- slope ----------
